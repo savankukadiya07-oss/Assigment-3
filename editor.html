@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Code Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Code Editor</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="challenges.html">Challenges</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Try your code below</h2>
+    <textarea id="code" rows="12" cols="60">
+// Example: Write JavaScript code here
+function hello() {
+    return "Hello, World!";
+}
+console.log(hello());
+    </textarea><br>
+    <button onclick="runCode()">Run Code</button>
+    <button onclick="resetCode()">Reset</button>
+
+    <h3>Output:</h3>
+    <pre id="output"></pre>
+  </main>
+
+  <footer>
+    <p>© 2025 Code Practice</p>
+  </footer>
+
+  <script>
+    function runCode() {
+      const code = document.getElementById("code").value;
+      try {
+        const result = eval(code);
+        document.getElementById("output").textContent = result ?? "Code executed!";
+      } catch (err) {
+        document.getElementById("output").textContent = "Error: " + err;
+      }
+    }
+
+    function resetCode() {
+      document.getElementById("code").value = "";
+      document.getElementById("output").textContent = "";
+    }
+  </script>
+</body>
+</html>
